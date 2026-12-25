@@ -1,0 +1,51 @@
+{
+  "title": "Minimal Demo Solo",
+  "artist": "Open Source Example",
+  "key": "G",
+  "phrases": [
+    {
+      "bar_start": 1,
+      "bar_end": 1,
+      "backing_chord": "G",
+      "roman": "I",
+      "played_chord": "Gmaj9",
+      "played_sub": "B-string full bend to B",
+      "tip_tag": "Bend",
+      "tip_text": "Slide into G triad and bend A up to major 3rd B.",
+      "accent": "gold"
+    },
+    {
+      "bar_start": 2,
+      "bar_end": 2,
+      "backing_chord": "Em7",
+      "roman": "vi",
+      "played_chord": "Em9",
+      "played_sub": "Pull-off into vibrato",
+      "tip_tag": "Vibrato",
+      "tip_text": "High-E legato turn lands on G with vibrato.",
+      "accent": "cyan"
+    },
+    {
+      "bar_start": 3,
+      "bar_end": 3,
+      "backing_chord": "Cadd9",
+      "roman": "IV",
+      "played_chord": "Cmaj9",
+      "played_sub": "15th-fret taps",
+      "tip_tag": "Tap",
+      "tip_text": "Two-handed taps span frets 8 to 15 on S2-S1.",
+      "accent": "tap"
+    },
+    {
+      "bar_start": 4,
+      "bar_end": 4,
+      "backing_chord": "D7",
+      "roman": "V7",
+      "played_chord": "D9",
+      "played_sub": "Chromatic + 1.5 bend",
+      "tip_tag": "Climax",
+      "tip_text": "Chromatic F leads into a 1.5-step bend to G.",
+      "accent": "magenta"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large media, renders, and user project files
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.flac
+*.mp3
+*.aiff
+*.gp
+*.gp3
+*.gp4
+*.gp5
+*.gpx
+*.musicxml
+*.mxl
+output/
+out/
+previews/
+renders/
+tmp/
+
+# Explicitly allow lightweight showcase assets and zero-copyright minimal demo
+!docs/assets/showcase/**
+!examples/minimal_demo/demo_solo.gp
+!examples/minimal_demo/demo_solo.musicxml
+!examples/minimal_demo/demo_video.mp4

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Jiangfeng-Zhang/guitar-solo-visualizer/configs/analysis.schema.json",
+  "title": "Guitar Solo Phrase Analysis",
+  "description": "Minimal, fault-tolerant JSON schema for optional LLM-generated musical phrase commentary.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Optional song title override."
+    },
+    "artist": {
+      "type": "string",
+      "description": "Optional performer name override."
+    },
+    "key": {
+      "type": "string",
+      "description": "Musical key signature, e.g. 'G', 'Eb', 'Am', 'F#m'."
+    },
+    "phrases": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Bar-indexed chord and phrase commentary blocks. Missing fields fall back safely.",
+      "items": {
+        "type": "object",
+        "required": ["bar_start", "bar_end", "backing_chord"],
+        "properties": {
+          "bar_start": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-indexed starting bar number (inclusive)."
+          },
+          "bar_end": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-indexed ending bar number (inclusive)."
+          },
+          "beat_start": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Optional 1-indexed start beat within bar_start for sub-bar chord changes, measured in the bar's time-signature denominator unit (4 / denominator quarter notes: 1.0q in 4/4, 0.5q in 6/8 & 12/8). Legal range is [1, 1 + actual_bar_beats) (e.g. [1, 1.5) for a 0.5-quarter pickup/anacrusis measure in 4/4, [1, 5) for a full 4/4 bar, [1, 7) for 6/8, [1, 13) for 12/8)."
+          },
+          "beat_end": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Optional 1-indexed exclusive end beat within bar_end, measured in the bar's time-signature denominator unit (4 / denominator quarter notes). Legal range is (1, 1 + actual_bar_beats] (respecting actual pickup/anacrusis duration without rescaling to the nominal numerator)."
+          },
+          "backing_chord": {
+            "type": "string",
+            "description": "Underlying harmony symbol, e.g. 'G', 'Bm7', 'Cadd9', 'D7', 'C/D'."
+          },
+          "roman": {
+            "type": "string",
+            "description": "Optional Roman numeral function, e.g. 'I', 'iii', 'IV', 'V7'."
+          },
+          "played_chord": {
+            "type": "string",
+            "description": "Optional superimposed/implied chord played by the solo, e.g. 'Gmaj9', 'Bm11'."
+          },
+          "played_sub": {
+            "type": "string",
+            "maxLength": 24,
+            "description": "Short subtitle for Card 2 (<= 24 chars)."
+          },
+          "tip_tag": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 12,
+            "description": "Short 2-12 char badge tag, e.g. 'Bend', 'Sweep', 'Tapping', '推弦'."
+          },
+          "tip_text": {
+            "type": "string",
+            "maxLength": 48,
+            "description": "Concise 1-sentence musical commentary shown on the floating pill (<= 48 chars)."
+          },
+          "accent": {
+            "type": "string",
+            "enum": ["cyan", "gold", "magenta", "tap", "amber"],
+            "description": "Optional visual accent color key."
+          }
+        }
+      }
+    }
+  },
+  "required": ["phrases"]
+}

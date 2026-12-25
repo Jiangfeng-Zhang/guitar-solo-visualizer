@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guitar-solo-visualizer"
+version = "0.1.0"
+description = "Deterministic Python CLI for rendering native 2K 60fps guitar solo analysis videos with scrolling TAB, real-time chord/interval cards, and physics-driven fretboard animation."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    {name = "Jiangfeng-Zhang"}
+]
+keywords = [
+    "guitar",
+    "guitar-pro",
+    "musicxml",
+    "tab",
+    "fretboard",
+    "video-renderer",
+    "music-visualization",
+    "ffmpeg",
+    "pillow",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "Pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+gp5 = [
+    "PyGuitarPro>=0.9.3",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+guitar-solo-visualizer = "guitar_solo_visualizer.cli:main"
+gsv = "guitar_solo_visualizer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Jiangfeng-Zhang/guitar-solo-visualizer"
+Repository = "https://github.com/Jiangfeng-Zhang/guitar-solo-visualizer"
+Issues = "https://github.com/Jiangfeng-Zhang/guitar-solo-visualizer/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

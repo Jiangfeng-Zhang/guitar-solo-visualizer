@@ -1,0 +1,71 @@
+# guitar-solo-visualizer configuration template
+# Relative paths resolve relative to this YAML file's directory (`configs/`).
+# Out-of-the-box test from repo root:
+#   gsv preview --config configs/config.example.yaml --workers 1
+#   gsv render  --config configs/config.example.yaml --workers 1
+
+inputs:
+  video: "../examples/minimal_demo/demo_video.mp4"   # Live performance video (any resolution/aspect ratio)
+  tab: "../examples/minimal_demo/demo_solo.gp"       # Supported: .gp (GP7/8), .musicxml, .mxl, .gp3-.gp5 (with [gp5])
+  audio: null                                        # Optional studio WAV/FLAC/MP3; if null, extracted from video
+  analysis: null                                     # Optional LLM analysis.json; if null, zero-AI fallback is used
+  track_index: 0                                     # Guitar track index inside the tab file (0-based)
+
+metadata:
+  title: null                                     # Override song title (defaults to tab/analysis title)
+  artist: null                                    # Override performer name (defaults to tab/analysis artist)
+  key: null                                       # Override key signature label, e.g. "G", "Eb", "Am"
+  bpm: null                                       # Override display BPM (defaults to tab tempo)
+
+sync:
+  audio_offset: 0.0                               # Seconds added to tab time to match audio timeline
+  video_offset: 0.0                               # Camera seek offset (seconds): cam_t = clip_t + trim_start + video_offset
+  trim_start: 0.0                                 # Clip start timestamp (seconds)
+  trim_end: null                                  # Clip end timestamp (seconds); null = full audio/tab length
+  tempo_scale: 1.0                                # Overall live speed multiplier relative to tab (e.g. 0.98 or 1.02)
+  bar_anchors: {}                                 # Optional 1-indexed bar -> audio seconds anchors (e.g. {1: 1.25, 9: 14.8})
+  ritardando: []                                  # Optional tempo ramps: [{q_start: 128, q_end: 132, bpm_start: 72, bpm_end: 50, curve: "log"}]
+
+render:
+  output: "../output/solo_analysis.mp4"
+  theme: "dark_souls"                             # "dark_souls" (Moonlight & Ember) | "minimal_light" (Editorial Cobalt)
+  resolution: "1080p"                             # "1080p" (fast default) | "2k" (1440x2560 master) | "720p"
+  fps: 30                                         # Output framerate (30 fast | 60 master)
+  crf: 18                                         # libx264 CRF quality (lower = higher quality; 16-18 recommended)
+  preset: "medium"                                # libx264 preset (fast / medium / slow)
+  cam_fps: 30                                     # Camera frame cache framerate (saves RAM on long renders)
+  workers: null                                   # Parallel worker count; null = auto
+  float_3d: true                                  # Whisper-subtle anti-dizziness 3D micro-float (V8 curve)
+  intro_3d: true                                  # Enable 3D opening orbit (active when intro_sec > 0.05 and clip duration > intro_sec + 0.6s)
+  intro_sec: 0.0                                  # Opening 3D orbit duration in seconds (0.0 keeps frame 0 upright; active only if > 0.05 and clip > intro_sec + 0.6s)
+  outro_3d: true                                  # Gentle 3D camera departure at ending (protected on short clips < 6.5s)
+  px_per_sec: null                                # Scrolling TAB speed in logical px/s; null = auto by BPM (custom positive value must be > 20)
+  bend_style: "in_fret_badge"                     # "in_fret_badge" (anti-slide pedagogy) | "original_orb" (classic destination orb)
+  string_label_mode: "octave"                     # "octave" (E4..E2) | "note" (E/B/G/D/A/E)
+
+ui:
+  # Main visual layout is fixed inside the top 90% short-video safe zone
+  language: "en"                                  # "en" | "zh" for card labels & default badges
+  live_badge: "DEMO"                              # Use "LIVE" only for real live footage; "DEMO" or "" (hidden) for synthetic/demo videos
+  show_chord_tones: true                          # Layer 1: backing chord tones on fretboard
+  show_pattern_constellation: true                # Layer 2: pre-lit playable phrase constellation
+
+watermark:
+  enabled: false                                  # Disabled by default in open-source release
+  text: ""                                        # Optional diagonal watermark, e.g. "@YourChannel|@YourStudio"
+  opacity: 0.05
+
+logos: []                                         # Optional bottom safe-zone PNG logos (empty by default)
+  # - path: "path/to/logo.png"
+  #   align: "left"                               # "left" | "right" | "center"
+  #   height: 64
+  #   opacity: 0.92
+
+fonts:
+  # Optional explicit font file overrides (otherwise auto-detected: SIL OFL -> OS fallback -> Pillow default)
+  cjk_bold: null
+  cjk_regular: null
+  latin_bold: null
+  latin_regular: null
+  serif_bold: null
+  mono_bold: null

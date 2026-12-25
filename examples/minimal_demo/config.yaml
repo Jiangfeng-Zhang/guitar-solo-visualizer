@@ -1,0 +1,47 @@
+# Out-of-the-box configuration for the zero-copyright minimal demo
+# Run from repo root:
+#   gsv render --config examples/minimal_demo/config.yaml -o /tmp/demo_out.mp4
+
+inputs:
+  video: "demo_video.mp4"
+  tab: "demo_solo.gp"
+  audio: null
+  analysis: null
+  track_index: 0
+
+metadata:
+  title: "Minimal Demo Solo"
+  artist: "Open Source Example"
+  key: "G"
+  bpm: 160
+
+sync:
+  audio_offset: 0.0
+  video_offset: 0.0
+  trim_start: 0.0
+  trim_end: null
+  ritardando: []
+
+render:
+  output: "../../output/minimal_demo_out.mp4"
+  theme: "dark_souls"
+  resolution: "1080p"
+  fps: 30
+  crf: 18
+  preset: "fast"
+  cam_fps: 24
+  float_3d: true
+  intro_3d: true
+  outro_3d: true
+
+ui:
+  language: "en"
+  live_badge: "DEMO"          # Use "LIVE" only for real live footage; "DEMO" or "" for synthetic demos
+  show_chord_tones: true
+  show_pattern_constellation: true
+
+watermark:
+  enabled: false
+  text: ""
+
+logos: []
